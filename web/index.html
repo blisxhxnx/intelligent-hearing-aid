@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intelligent Hearing Aid Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🎧</span>
+      <div>
+        <h1>Intelligent Hearing Aid Dashboard</h1>
+        <p class="subtitle">Real-time audio processing: Input vs Output comparison</p>
+      </div>
+    </div>
+    <div class="status-indicator">
+      <span id="connectionStatus" class="status-badge">Connecting...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Metrics Cards -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Input RMS</div>
+        <div class="metric-value" id="inputRms">0.000</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="inputRmsBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">After Noise Reduction</div>
+        <div class="metric-value" id="denoisedRms">0.000</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="denoisedRmsBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">After AGC</div>
+        <div class="metric-value" id="agcRms">0.000</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="agcRmsBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Output RMS</div>
+        <div class="metric-value" id="outputRms">0.000</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="outputRmsBar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">AGC Gain</div>
+        <div class="metric-value" id="agcGain">1.00x</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="agcGainBar" style="width: 50%"></div>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Speech Probability</div>
+        <div class="metric-value" id="speechProb">0.0%</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill" id="speechProbBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Graphs -->
+    <section class="card">
+      <h2>Waveform Comparison: Input vs Output</h2>
+      <canvas id="waveformChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Frequency Spectrum: Processing Stages</h2>
+      <canvas id="spectrumChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>RMS Levels: Processing Pipeline</h2>
+      <canvas id="rmsChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>EQ Band Gains</h2>
+      <canvas id="eqChart"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Intelligent Hearing Aid • Real-time Audio Processing</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
